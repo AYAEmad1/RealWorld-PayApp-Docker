@@ -19,3 +19,11 @@ a separate branch (`feature/docker-setup`), pushed it to GitHub, opened a Pull R
  `master`, and merged it. This keeps `master` clean and shows the whole change in one place before it is merged.
 
 
+
+# Deployment Notes (VPS)
+
+- **Temporary environment:** I used an iximiuz Docker Playground. The VMs are ephemeral, so the public URL only works while the session is alive. I saved screenshots of every step in `docs/screenshots/` as proof.
+- **Yarn registry problem:** <describe the exact error you saw during the build, e.g. slow or failing dependency downloads>. I fixed it by replacing `registry.yarnpkg.com` with `registry.npmjs.org` in `src/yarn.lock` using `sed` before building. This change is made on the server only and is not committed to the repo.
+- **Frontend could not reach the API on a new host:** the frontend used a fixed API address. I added an `API_URL` build option and an nginx reverse proxy (commit `39e7fd6`), so the browser calls `/api` and nginx forwards the request to the API container.
+- **Long first build:** the first build took about 250 seconds because of the large dependency install. Later builds are faster thanks to Docker layer caching.
+- **Public access:** I exposed port 3000 with the playground's port publishing feature to get a public URL.

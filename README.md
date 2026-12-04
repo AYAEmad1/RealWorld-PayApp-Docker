@@ -152,41 +152,34 @@ The project was deployed on an [iximiuz Labs](https://labs.iximiuz.com) Docker p
 
 1. Check that Git and Docker are installed (install them if they are missing):
 
-   ```bash
+   ```
    git --version
    docker --version
    docker compose version
    ```
 
-   On Ubuntu/Debian, if something is missing:
-
-   ```bash
-   sudo apt update && sudo apt install -y git
-   curl -fsSL https://get.docker.com | sudo sh
-   ```
-
 2. Clone the repository:
 
-   ```bash
+   ```
    git clone https://github.com/AYAEmad1/RealWorld-PayApp-Docker.git
    cd RealWorld-PayApp-Docker
    ```
 
 3. Only on networks that block `registry.yarnpkg.com` (such as the free iximiuz plan): point the lockfile to `registry.npmjs.org`, which serves the same packages:
 
-   ```bash
+   ```
    sed -i 's#https://registry.yarnpkg.com#https://registry.npmjs.org#g' src/yarn.lock
    ```
 
 4. Build and start the containers. `API_URL=/api` makes the frontend call the API through the nginx reverse proxy, so the whole app is served from one address and one port:
 
-   ```bash
+   ```
    API_URL=/api docker compose up -d --build
    ```
 
 5. Check that both containers are healthy:
 
-   ```bash
+   ```
    docker compose ps
    ```
 
@@ -196,7 +189,7 @@ To stop it: `docker compose down`.
 
 ## Production URL
 
-**PASTE-URL-HERE**
+https://6b0ec36948d54312ba955295-75e9c2.node-eu-11b2.iximiuz.com
 
 The playground is temporary, so this URL only works while the session is running. The screenshots in `docs/screenshots/` show the deployment working.
 
