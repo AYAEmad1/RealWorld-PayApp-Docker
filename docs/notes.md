@@ -20,10 +20,13 @@ a separate branch (`feature/docker-setup`), pushed it to GitHub, opened a Pull R
 
 
 
-# Deployment Notes (VPS)
 
-- **Temporary environment:** I used an iximiuz Docker Playground. The VMs are ephemeral, so the public URL only works while the session is alive. I saved screenshots of every step in `docs/screenshots/` as proof.
-- **Yarn registry problem:** <describe the exact error you saw during the build, e.g. slow or failing dependency downloads>. I fixed it by replacing `registry.yarnpkg.com` with `registry.npmjs.org` in `src/yarn.lock` using `sed` before building. This change is made on the server only and is not committed to the repo.
-- **Frontend could not reach the API on a new host:** the frontend used a fixed API address. I added an `API_URL` build option and an nginx reverse proxy (commit `39e7fd6`), so the browser calls `/api` and nginx forwards the request to the API container.
-- **Long first build:** the first build took about 250 seconds because of the large dependency install. Later builds are faster thanks to Docker layer caching.
-- **Public access:** I exposed port 3000 with the playground's port publishing feature to get a public URL.
+## Deploying to a VPS (Assignment 3)
+
+I deployed the project on an iximiuz Labs Docker playground (free Basic plan). These were the main challenges:
+
+1. **The frontend called `localhost`.** On a server, `localhost` points to the visitor's own computer, so login could not work. I fixed it with an nginx reverse proxy (`/api/`) and an `API_URL` build argument, so the whole app runs from one address and one port.
+2. **The free plan blocks the yarn registry.** `yarn install` failed with `read ECONNRESET`. Since `registry.npmjs.org` was reachable, I replaced the registry address in `src/yarn.lock` with `sed` before building.
+
+**Lesson:** a project that runs on my computer is not automatically ready for a server. Hard-coded addresses and network limits only show up in production.
+
